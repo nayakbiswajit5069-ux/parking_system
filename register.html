@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Driver Account | ParkEase Smart Parking</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/enhance.css">
+    <script>if(localStorage.getItem('parkingTheme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+    <script src="../js/script.js" defer></script>
+    <script src="../js/enhance.js" defer></script>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a class="logo" href="index.html">
+            <span class="logo-badge">🅿️</span>
+            CTC<span>Parking</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="parking.html">Parking Slots</a>
+            <a href="entry.html">Vehicle Entry</a>
+            <a href="exit.html">Vehicle Exit</a>
+        </nav>
+        <div class="nav-actions" id="navAuthSection">
+            <a href="login.html" class="btn btn-sm btn-secondary">Login</a>
+            <a href="register.html" class="btn btn-sm active">Register</a>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <div class="auth-wrapper">
+        <!-- Left Side: Visual Hero / Showcase -->
+        <div class="auth-sidebar">
+            <div class="auth-sidebar-top">
+                <div class="brand-badge">
+                    <span>⚡ Quick Driver Onboarding</span>
+                </div>
+                <h2>Join ParkEase in less than 30 seconds.</h2>
+                <p class="sidebar-desc">
+                    Get seamless access to parking bays, automatic slot reservation, express gate check-ins, and digital payment receipts.
+                </p>
+
+                <ul class="auth-features-list">
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span>Zero setup fees — free account creation</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span>Automatic vehicle number-plate identification</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span>Real-time bay vacancy notifications</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span>Digital transaction history & invoice downloads</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="auth-sidebar-stat">
+                <span>🛡️</span>
+                <div>
+                    <strong>Secure & Encrypted</strong>
+                    <small>Enterprise-grade campus data protection</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Clean Modern Form -->
+        <div class="auth-form-panel">
+            <div class="auth-header">
+                <h1>Create Account</h1>
+                <p>Register your driver details to start parking.</p>
+            </div>
+
+            <div id="message" class="message"></div>
+
+            <form onsubmit="registerUser(event)">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="name" class="input-with-icon" required
+                               placeholder="e.g. John Doe" autocomplete="name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">✉️</span>
+                        <input type="email" id="email" class="input-with-icon" required
+                               placeholder="you@example.com" autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Mobile Phone Number</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">📞</span>
+                        <input type="tel" id="phone" class="input-with-icon" required
+                               pattern="[0-9]{10}" maxlength="10"
+                               placeholder="10-digit mobile number (e.g. 9876543210)">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Create Password</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="password" class="input-with-icon" required
+                               minlength="6" placeholder="Minimum 6 characters" autocomplete="new-password">
+                        <button type="button" class="password-toggle-btn"
+                                onclick="togglePassword('password', this)" title="Show/hide password">👁️</button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" required checked>
+                        <span>I agree to ParkEase <a href="#">Terms & Conditions</a></span>
+                    </label>
+                </div>
+
+                <button class="btn btn-lg" type="submit" style="width: 100%;">
+                    Create Free Account →
+                </button>
+
+                <p class="form-footer">
+                    Already registered?
+                    <a href="login.html">Sign in here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</main>
+
+<!-- Comprehensive Footer -->
+<footer>
+    <div class="footer-main">
+        <div class="footer-col footer-brand">
+            <a class="footer-logo" href="index.html">
+                <span style="font-size: 24px;">🅿️</span>
+                Park<span>Ease</span>
+            </a>
+            <p class="footer-desc">
+                Next-generation automated smart parking management system providing seamless slot allocations, instant digital check-ins, and automated fee processing.
+            </p>
+            <div class="footer-status-pill">
+                <span style="width: 8px; height: 8px; border-radius: 50%; background: #34d399;"></span>
+                All Systems Operational
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Navigation</h4>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="parking.html">Parking Slots</a></li>
+                <li><a href="entry.html">Vehicle Entry</a></li>
+                <li><a href="exit.html">Vehicle Exit</a></li>
+                <li><a href="receipt.html">Parking Receipt</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Parking Services</h4>
+            <ul class="footer-links">
+                <li><a href="parking.html">Live Bay Map</a></li>
+                <li><a href="entry.html">Automatic Slot Allocator</a></li>
+                <li><a href="exit.html">Fee Calculator</a></li>
+                <li><a href="receipt.html">Print Digital Ticket</a></li>
+                <li><a href="register.html">Driver Account Portal</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Support & Gate Info</h4>
+            <div class="footer-contact-item">
+                <span>📍</span>
+                <div>
+                    <strong>Main Parking Complex</strong><br>
+                    Gate 1, Campus Parking Tower
+                </div>
+            </div>
+            <div class="footer-contact-item">
+                <span>📞</span>
+                <div>
+                    <strong>24/7 Helpline:</strong><br>
+                    +91 8456859967
+                </div>
+            </div>
+            <div class="footer-contact-item">
+                <span>✉️</span>
+                <div>
+                    <strong>Email:</strong><br>
+                    support@ctcparking.com
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-bottom-inner">
+            <p>© 2026 CTC Parking. All rights reserved. Smart Parking Management System.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Security</a>
+                <a href="#">Campus Project</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

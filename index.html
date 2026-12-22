@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkEase | Smart Parking Management System</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/enhance.css">
+    <script>if(localStorage.getItem('parkingTheme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+    <script src="../js/script.js" defer></script>
+    <script src="../js/enhance.js" defer></script>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a class="logo" href="index.html">
+            <span class="logo-badge">🅿️</span>
+            CTC<span>Parking</span>
+        </a>
+        <nav>
+            <a class="active" href="index.html">Home</a>
+            <a href="parking.html">Parking Slots</a>
+            <a href="entry.html">Vehicle Entry</a>
+            <a href="exit.html">Vehicle Exit</a>
+            <a href="receipt.html">Receipt</a>
+        </nav>
+        <div class="nav-actions" id="navAuthSection">
+            <a href="login.html" class="btn btn-sm btn-secondary">Login</a>
+            <a href="register.html" class="btn btn-sm">Register</a>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="live-clock-widget">
+                <span class="live-clock-dot"></span>
+                <span id="liveClockDisplay">--:--:-- AM</span>
+                <span style="opacity:0.7;">• Live System</span>
+            </div>
+            <div class="hero-pill">
+                <span>⚡ Next-Gen Parking Solution</span>
+            </div>
+            <h1>Smart Parking,<br><span>Made Effortless.</span></h1>
+            <p>
+                Real-time slot availability, instant vehicle check-in, transparent hourly billing,
+                and seamless digital receipts for modern parking complexes.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-white btn-lg" href="parking.html">🔍 View Live Slots</a>
+                <a class="btn btn-outline-white btn-lg" href="entry.html">🚗 Check-In Vehicle</a>
+            </div>
+        </div>
+        <div class="hero-preview">
+            <div class="hero-preview-card">
+                <div class="hero-preview-header">
+                    <span class="hero-preview-title">Live Parking Status</span>
+                    <span class="hero-preview-status">● Live</span>
+                </div>
+                <div class="hero-preview-stats">
+                    <div class="hero-preview-stat-box">
+                        <strong id="heroAvailableSlots">12</strong>
+                        <span>Available Slots</span>
+                    </div>
+                    <div class="hero-preview-stat-box">
+                        <strong id="heroHourlyRate">Loading...</strong>
+                        <span>Per Hour</span>
+                    </div>
+                </div>
+                <a href="parking.html" class="btn btn-sm" style="width:100%;">Inspect All Bays →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Highlights Bar -->
+    <section class="highlights-bar">
+        <div class="highlight-item">
+            <div class="highlight-icon">🅿️</div>
+            <div class="highlight-text">
+                <h4>12 Smart Bays</h4>
+                <p>Automated slot occupancy tracking</p>
+            </div>
+        </div>
+        <div class="highlight-item">
+            <div class="highlight-icon">⚡</div>
+            <div class="highlight-text">
+                <h4>Instant Check-In</h4>
+                <p>Quick license plate allocation</p>
+            </div>
+        </div>
+        <div class="highlight-item">
+            <div class="highlight-icon">💳</div>
+            <div class="highlight-text">
+                <h4 id="highlightRateText">Flat ₹--/Hour</h4>
+                <p>Transparent duration-based pricing</p>
+            </div>
+        </div>
+        <div class="highlight-item">
+            <div class="highlight-icon">🧾</div>
+            <div class="highlight-text">
+                <h4>Digital Receipts</h4>
+                <p>Instant thermal printable passes</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Features -->
+    <div class="section-title">
+        <span class="section-tag">Explore Features</span>
+        <h2>Everything you need for seamless parking</h2>
+        <p>A complete intelligent suite for drivers and parking administrators.</p>
+    </div>
+
+    <section class="grid">
+        <article class="card">
+            <div class="feature-icon-badge">🅿️</div>
+            <h3>Parking Slots</h3>
+            <p>Monitor real-time bay occupancy, browse open parking spots, and locate reserved slots instantly.</p>
+            <a class="card-link" href="parking.html">Check available slots →</a>
+        </article>
+
+        <article class="card">
+            <div class="feature-icon-badge">🚗</div>
+            <h3>Vehicle Entry</h3>
+            <p>Register cars, bikes, and SUVs in seconds with automatic slot assignment and digital entry tickets.</p>
+            <a class="card-link" href="entry.html">Register vehicle entry →</a>
+        </article>
+
+        <article class="card">
+            <div class="feature-icon-badge">💳</div>
+            <h3>Vehicle Exit & Fees</h3>
+            <p>Calculate precise parking duration and billable charges with a simple plate search upon exit.</p>
+            <a class="card-link" href="exit.html">Calculate parking fee →</a>
+        </article>
+
+        <article class="card">
+            <div class="feature-icon-badge">🧾</div>
+            <h3>Digital Pass & Receipt</h3>
+            <p>View your latest parking ticket with timestamps, fee breakdown, and one-click print functionality.</p>
+            <a class="card-link" href="receipt.html">View active receipt →</a>
+        </article>
+    </section>
+
+    <!-- Workflow Steps -->
+    <div class="section-title" style="margin-top: 50px;">
+        <span class="section-tag">Simple 3-Step Process</span>
+        <h2>How ParkEase works</h2>
+        <p>Get in, park safely, and checkout without any friction.</p>
+    </div>
+
+    <section class="steps-grid">
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <h3>Create Account or Log In</h3>
+            <p>Register with your name and mobile number to manage your vehicles and receipts effortlessly.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <h3>Park Your Vehicle</h3>
+            <p>Enter your registration number at the gate to get automatically assigned to an empty parking bay.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-number">3</div>
+            <h3>Checkout & Print Receipt</h3>
+            <p>Enter your vehicle number upon exit, review your duration-based fee, and print your digital receipt.</p>
+        </div>
+    </section>
+
+    <!-- Call to action banner -->
+    <section class="cta-banner">
+        <div>
+            <h2>Ready to park with confidence?</h2>
+            <p>Find available bays or check in your vehicle in under 30 seconds.</p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a class="btn btn-white" href="entry.html">Check-In Vehicle</a>
+            <a class="btn btn-outline-white" href="parking.html">Browse Slots</a>
+        </div>
+    </section>
+</main>
+
+<!-- Comprehensive Modern White & Blue Navy Footer -->
+<footer>
+    <div class="footer-main">
+        <div class="footer-col footer-brand">
+            <a class="footer-logo" href="index.html">
+                <span style="font-size: 24px;">🅿️</span>
+                CTC<span>Parking</span>
+            </a>
+            <p class="footer-desc">
+                Next-generation automated smart parking management system providing seamless slot allocations, instant digital check-ins, and automated fee processing.
+            </p>
+            <div class="footer-status-pill">
+                <span style="width: 8px; height: 8px; border-radius: 50%; background: #34d399;"></span>
+                All Systems Operational
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Navigation</h4>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="parking.html">Parking Slots</a></li>
+                <li><a href="entry.html">Vehicle Entry</a></li>
+                <li><a href="exit.html">Vehicle Exit</a></li>
+                <li><a href="receipt.html">Parking Receipt</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Parking Services</h4>
+            <ul class="footer-links">
+                <li><a href="parking.html">Live Bay Map</a></li>
+                <li><a href="entry.html">Automatic Slot Allocator</a></li>
+                <li><a href="exit.html">Fee Calculator</a></li>
+                <li><a href="receipt.html">Print Digital Ticket</a></li>
+                <li><a href="register.html">Driver Account Portal</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Support & Gate Info</h4>
+            <div class="footer-contact-item">
+                <span>📍</span>
+                <div>
+                    <strong>Main Parking Complex</strong><br>
+                    Gate 1, Campus Parking Tower
+                </div>
+            </div>
+            <div class="footer-contact-item">
+                <span>📞</span>
+                <div>
+                    <strong>24/7 Helpline:</strong><br>
+                    +91 8456859967
+                </div>
+            </div>
+            <div class="footer-contact-item">
+                <span>✉️</span>
+                <div>
+                    <strong>Email:</strong><br>
+                    support@ctcparking.com
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="footer-bottom-inner">
+            <p>© 2026 CTC Parking. All rights reserved. Smart Parking Management System.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Security</a>
+                <a href="#">Campus Project</a>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

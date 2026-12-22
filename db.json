@@ -1,0 +1,272 @@
+{
+  "users": [
+    {
+      "name": "Biswajit",
+      "email": "biswajit@gmail.com",
+      "phone": "8456859967",
+      "password": "987456"
+    },
+    {
+      "name": "Satyajit Dalua",
+      "email": "styajit@gmail.com",
+      "phone": "6370271951",
+      "password": "456321"
+    },
+    {
+      "name": "swastik ranjan sahoo",
+      "email": "swastik@gmail.com",
+      "phone": "6387954126",
+      "password": "Swastik@452"
+    },
+    {
+      "name": "Sameer Pradhan",
+      "email": "sameer@gmail.com",
+      "phone": "1234569874",
+      "password": "123654"
+    },
+    {
+      "name": "ABC",
+      "email": "abc@com",
+      "phone": "7418529636",
+      "password": "123654"
+    },
+    {
+      "name": "subrat sahu",
+      "email": "subrat@gmail.com",
+      "phone": "7326897917",
+      "password": "subrst@123"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "PK299321",
+      "number": "OD 02 AB 1234",
+      "type": "SUV",
+      "owner": "Biswajit",
+      "email": "biswajit@gmail.com",
+      "slot": "P01",
+      "entryTime": "2026-10-29T18:42:01Z",
+      "exitTime": "2026-10-30T06:39:02Z",
+      "fee": 540,
+      "billableHours": 12,
+      "status": "Exited",
+      "ratePerHour": 45
+    },
+    {
+      "id": "PK331950",
+      "number": "OD  AZ943",
+      "type": "Bike",
+      "owner": "Satyajit Dalua",
+      "email": "styajit@gmail.com",
+      "slot": "P02",
+      "entryTime": "2026-10-30T03:45:50Z",
+      "exitTime": "2026-10-30T06:36:12Z",
+      "ratePerHour": 45,
+      "fee": 135,
+      "billableHours": 3,
+      "status": "Exited"
+    },
+    {
+      "id": "PK341939",
+      "number": "OD 19H 8050",
+      "type": "Bike",
+      "owner": "swastik ranjan sahoo",
+      "email": "swastik@gmail.com",
+      "slot": "P03",
+      "entryTime": "2026-10-30T06:32:19Z",
+      "exitTime": "2026-10-30T06:34:16Z",
+      "ratePerHour": 45,
+      "fee": 45,
+      "billableHours": 1,
+      "status": "Exited"
+    },
+    {
+      "id": "PK342364",
+      "number": "OD 06 F7741",
+      "type": "Bike",
+      "owner": "Biswajit",
+      "email": "biswajit@gmail.com",
+      "slot": "P01",
+      "entryTime": "2026-10-30T06:39:24Z",
+      "exitTime": "2026-10-30T12:29:41Z",
+      "ratePerHour": 45,
+      "fee": 270,
+      "billableHours": 6,
+      "status": "Exited"
+    },
+    {
+      "id": "PK363420",
+      "number": "OD 02 AB 1234",
+      "type": "Bike",
+      "owner": "Biswajit",
+      "email": "biswajit@gmail.com",
+      "slot": "P01",
+      "entryTime": "2026-10-30T12:30:20Z",
+      "exitTime": "2026-10-31T17:32:46Z",
+      "ratePerHour": 45,
+      "fee": 1350,
+      "billableHours": 30,
+      "status": "Exited"
+    },
+    {
+      "id": "PK363662",
+      "number": "OD 03 Z435",
+      "type": "SUV",
+      "owner": "Sameer Pradhan",
+      "email": "sameer@gmail.com",
+      "slot": "P02",
+      "entryTime": "2026-10-30T12:34:22Z",
+      "exitTime": "2026-10-31T17:32:48Z",
+      "ratePerHour": 45,
+      "fee": 1305,
+      "billableHours": 29,
+      "status": "Exited"
+    },
+    {
+      "id": "PK365609",
+      "number": "OD 03 AE67",
+      "type": "SUV",
+      "owner": "swastik ranjan sahoo",
+      "email": "swastik@gmail.com",
+      "slot": "P03",
+      "entryTime": "2026-10-30T13:06:49Z",
+      "exitTime": "2026-10-30T13:07:18Z",
+      "ratePerHour": 45,
+      "fee": 45,
+      "billableHours": 1,
+      "status": "Exited"
+    },
+    {
+      "id": "PK467924",
+      "number": "OD 02 AB 1237",
+      "type": "Car",
+      "owner": "Biswajit",
+      "email": "biswajit@gmail.com",
+      "slot": "P03",
+      "entryTime": "2026-10-31T17:32:04Z",
+      "exitTime": "2026-10-31T17:32:51Z",
+      "ratePerHour": 45,
+      "fee": 45,
+      "billableHours": 1,
+      "status": "Exited"
+    },
+    {
+      "id": "PK081893",
+      "number": "OD 06 F7741",
+      "type": "SUV",
+      "owner": "swastik ranjan sahoo",
+      "email": "swastik@gmail.com",
+      "slot": "P01",
+      "entryTime": "2026-11-07T20:04:53Z",
+      "exitTime": "",
+      "ratePerHour": 45,
+      "fee": 0,
+      "billableHours": 0,
+      "status": "Parked"
+    },
+    {
+      "id": "PK331398",
+      "number": "OD06F7741",
+      "type": "Bike",
+      "owner": "ABC",
+      "email": "abc@com",
+      "slot": "P02",
+      "entryTime": "2026-11-10T17:23:18Z",
+      "exitTime": "2026-11-10T17:25:31Z",
+      "ratePerHour": 45,
+      "fee": 45,
+      "billableHours": 1,
+      "status": "Exited"
+    },
+    {
+      "id": "PK333109",
+      "number": "OD 02 AB 1234",
+      "type": "Car",
+      "owner": "Biswajit",
+      "email": "biswajit@gmail.com",
+      "slot": "P02",
+      "entryTime": "2026-11-10T17:51:49Z",
+      "exitTime": "2026-11-10T17:52:24Z",
+      "ratePerHour": 45,
+      "fee": 45,
+      "billableHours": 1,
+      "status": "Exited"
+    },
+    {
+      "id": "PK334986",
+      "number": "OD 02 AB 1234",
+      "type": "SUV",
+      "owner": "Biswajit",
+      "email": "biswajit@gmail.com",
+      "slot": "P02",
+      "entryTime": "2026-11-10T18:23:06Z",
+      "exitTime": "2026-11-10T18:23:35Z",
+      "ratePerHour": 45,
+      "fee": 45,
+      "billableHours": 1,
+      "status": "Exited"
+    },
+    {
+      "id": "PK335165",
+      "number": "OD O6 F77 41",
+      "type": "Car",
+      "owner": "Biswajit",
+      "email": "biswajit@gmail.com",
+      "slot": "P02",
+      "entryTime": "2026-11-10T18:26:05Z",
+      "exitTime": "2026-11-10T18:32:25Z",
+      "ratePerHour": 45,
+      "fee": 45,
+      "billableHours": 1,
+      "status": "Exited"
+    },
+    {
+      "id": "PK335635",
+      "number": "OD 02 AB 1234",
+      "type": "Bike",
+      "owner": "Biswajit",
+      "email": "biswajit@gmail.com",
+      "slot": "P02",
+      "entryTime": "2026-11-10T18:33:55Z",
+      "exitTime": "",
+      "ratePerHour": 50,
+      "fee": 0,
+      "billableHours": 0,
+      "status": "Parked"
+    },
+    {
+      "id": "PK370352",
+      "number": "OD 06 F7742",
+      "type": "Bike",
+      "owner": "swastik ranjan sahoo",
+      "email": "swastik@gmail.com",
+      "slot": "P03",
+      "entryTime": "2026-11-11T04:12:32Z",
+      "exitTime": "2026-11-15T17:43:55Z",
+      "ratePerHour": 50,
+      "fee": 5500,
+      "billableHours": 110,
+      "status": "Exited"
+    }
+  ],
+  "settings": {
+    "ratePerHour": 50,
+    "slots": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "A45",
+      "S46",
+      "P54"
+    ]
+  }
+}

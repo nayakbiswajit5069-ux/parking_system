@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Entry & Check-In | ParkEase</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/enhance.css">
+    <script>if(localStorage.getItem('parkingTheme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+    <script src="../js/script.js" defer></script>
+    <script src="../js/enhance.js" defer></script>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a class="logo" href="index.html">
+            <span class="logo-badge">🅿️</span>
+            CTC<span>Parking</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="parking.html">Parking Slots</a>
+            <a class="active" href="entry.html">Vehicle Entry</a>
+            <a href="exit.html">Vehicle Exit</a>
+            <a href="receipt.html">Receipt</a>
+        </nav>
+        <div class="nav-actions" id="navAuthSection">
+            <a href="login.html" class="btn btn-sm btn-secondary">Login</a>
+            <a href="register.html" class="btn btn-sm">Register</a>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <div class="section-title">
+        <span class="section-tag">Gate Check-In</span>
+        <h1>Register Vehicle Entry</h1>
+        <p>Assign an automated parking bay and receive your digital parking ticket.</p>
+    </div>
+
+    <div class="entry-grid-layout">
+        <!-- Form Side -->
+        <section class="card" style="padding: 34px;">
+            <div id="message" class="message"></div>
+
+            <!-- Live availability strip -->
+            <div class="entry-live-strip" id="entryLiveStrip">
+                <div class="entry-live-strip-item"><strong style="color:#22c55e">--</strong><span>Available Bays</span></div>
+                <div class="entry-live-strip-item"><strong>--</strong><span>Total Slots</span></div>
+                <div class="entry-live-strip-item"><strong>₹--</strong><span>Per Hour</span></div>
+                <div class="live-badge"><span class="live-dot"></span> Live</div>
+            </div>
+
+            <form id="entryForm" onsubmit="enterVehicle(event)">
+                <div class="form-group">
+                    <label for="vehicleNumber">Vehicle Registration Number</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">🚗</span>
+                        <input type="text" id="vehicleNumber" class="input-with-icon"
+                               required maxlength="15"
+                               placeholder="e.g. OD02AB1234"
+                               style="text-transform:uppercase; font-weight:700; letter-spacing:1px;">
+                    </div>
+                </div>
+
+                <!-- Realistic License Plate Preview -->
+                <div class="plate-preview-box">
+                    <span class="hint">Live Plate Preview</span>
+                    <div class="license-plate">
+                        <div class="plate-country">
+                            <span>IND</span>
+                        </div>
+                        <div class="plate-number" id="platePreviewText">
+                            OD 02 AB 1234
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="vehicleType">Vehicle Category</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">🏷️</span>
+                        <select id="vehicleType" class="input-with-icon" required>
+                            <option value="">Select vehicle category</option>
+                            <option value="Car">Sedan / Hatchback (Car)</option>
+                            <option value="SUV">SUV / Compact SUV</option>
+                            <option value="Bike">Bike / Two Wheeler</option>
+                            <option value="Other">Van / Commercial / Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="background: var(--primary-50); border: 1px solid var(--primary-200); border-radius: var(--radius-md); padding: 14px 18px; margin: 20px 0; display: flex; align-items: center; gap: 12px;">
+                    <span style="font-size: 22px;">💳</span>
+                    <div style="font-size: 13.5px; color: var(--text-secondary);">
+                        <strong style="color: var(--primary-900);">Fixed Rate: ₹<span id="entryRateDisplay">--</span> per billable hour</strong><br>
+                        Slots are automatically allocated to nearest vacant bay.
+                    </div>
+                </div>
+
+                <button class="btn btn-lg" type="submit" style="width: 100%;">
+                    Confirm Check-In & Get Slot →
+                </button>
+            </form>
+
+            <p class="form-footer">
+                Want to check vacancy first?
+                <a href="parking.html">View bay availability map</a>
+            </p>
+        </section>
+
+        <!-- Sidebar Info -->
+        <aside class="info-sidebar-card">
+            <h3><span>ℹ️</span> Entry Guidelines</h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
+                ParkEase automated smart gates assign the closest available slot.
+            </p>
+
+            <div class="info-badge-list">
+                <div class="info-badge-item">
+                    <span>⚡</span>
+                    <div>
+                        <strong>Instant Slot Assignment</strong>
+                        <p style="font-size: 13px; color: var(--text-muted); margin: 0;">Our algorithm chooses the next free bay between P01 and P12.</p>
+                    </div>
+                </div>
+
+                <div class="info-badge-item">
+                    <span>🧾</span>
+                    <div>
+                        <strong>Digital Pass Generated</strong>
+                        <p style="font-size: 13px; color: var(--text-muted); margin: 0;">Your pass will be created immediately with timestamp.</p>
+                    </div>
+                </div>
+
+                <div class="info-badge-item">
+                    <span>🛡️</span>
+                    <div>
+                        <strong>Campus Security Monitored</strong>
+                        <p style="font-size: 13px; color: var(--text-muted); margin: 0;">24-hour video surveillance and barrier control.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 25px; padding-top: 18px; border-top: 1px solid var(--border-color); text-align: center;">
+                <span style="font-size: 13px; color: var(--text-muted); display: block; margin-bottom: 8px;">Already parked?</span>
+                <a href="exit.html" class="btn btn-sm btn-secondary" style="width: 100%;">Proceed to Vehicle Exit / Payment</a>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<!-- Comprehensive Footer -->
+<footer>
+    <div class="footer-main">
+        <div class="footer-col footer-brand">
+            <a class="footer-logo" href="index.html">
+                <span style="font-size: 24px;">🅿️</span>
+                CTC<span>Parking</span>
+            </a>
+            <p class="footer-desc">
+                Next-generation automated smart parking management system providing seamless slot allocations, instant digital check-ins, and automated fee processing.
+            </p>
+            <div class="footer-status-pill">
+                <span style="width: 8px; height: 8px; border-radius: 50%; background: #34d399;"></span>
+                All Systems Operational
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Navigation</h4>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="parking.html">Parking Slots</a></li>
+                <li><a href="entry.html">Vehicle Entry</a></li>
+                <li><a href="exit.html">Vehicle Exit</a></li>
+                <li><a href="receipt.html">Parking Receipt</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Parking Services</h4>
+            <ul class="footer-links">
+                <li><a href="parking.html">Live Bay Map</a></li>
+                <li><a href="entry.html">Automatic Slot Allocator</a></li>
+                <li><a href="exit.html">Fee Calculator</a></li>
+                <li><a href="receipt.html">Print Digital Ticket</a></li>
+                <li><a href="register.html">Driver Account Portal</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Support & Gate Info</h4>
+            <div class="footer-contact-item">
+                <span>📍</span>
+                <div>
+                    <strong>Main Parking Complex</strong><br>
+                    Gate 1, Campus Parking Tower
+                </div>
+            </div>
+            <div class="footer-contact-item">
+                <span>📞</span>
+                <div>
+                    <strong>24/7 Helpline:</strong><br>
+                    +91 8456859967
+                </div>
+            </div>
+            <div class="footer-contact-item">
+                <span>✉️</span>
+                <div>
+                    <strong>Email:</strong><br>
+                    support@ctcparking.com
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-bottom-inner">
+            <p>© 2026 CTC Parking. All rights reserved. Smart Parking Management System.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Security</a>
+                <a href="#">Campus Project</a>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

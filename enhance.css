@@ -1,0 +1,319 @@
+/* =============================================================================
+   ParkEase — Enhancement Styles (toast, animations, vehicle picker, etc.)
+   ============================================================================= */
+
+/* ── Toast Notification System ─────────────────────────────────────────────── */
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 340px;
+    pointer-events: none;
+}
+.toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.14), 0 2px 8px rgba(0,0,0,0.08);
+    border-left: 4px solid #3b82f6;
+    animation: toastIn 0.35s cubic-bezier(.34,1.56,.64,1) forwards;
+    pointer-events: all;
+    position: relative;
+    overflow: hidden;
+}
+.toast.success { border-left-color: #22c55e; }
+.toast.error   { border-left-color: #ef4444; }
+.toast.warning { border-left-color: #f59e0b; }
+.toast.info    { border-left-color: #3b82f6; }
+.toast.hiding  { animation: toastOut 0.3s ease forwards; }
+
+.toast-icon  { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.toast-body  { flex: 1; min-width: 0; }
+.toast-title { font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 2px; }
+.toast-msg   { font-size: 12.5px; color: #64748b; line-height: 1.4; }
+.toast-close { background: none; border: none; font-size: 14px; cursor: pointer;
+               color: #94a3b8; padding: 0; flex-shrink: 0; margin-top: 1px; }
+.toast-close:hover { color: #475569; }
+.toast-progress {
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 3px;
+    background: currentColor;
+    opacity: 0.3;
+    animation: toastProgress 4s linear forwards;
+}
+.toast.success .toast-progress { color: #22c55e; }
+.toast.error   .toast-progress { color: #ef4444; }
+.toast.warning .toast-progress { color: #f59e0b; }
+.toast.info    .toast-progress { color: #3b82f6; }
+
+@keyframes toastIn {
+    from { opacity: 0; transform: translateX(60px) scale(0.9); }
+    to   { opacity: 1; transform: translateX(0)   scale(1); }
+}
+@keyframes toastOut {
+    from { opacity: 1; transform: translateX(0)   scale(1); max-height: 200px; margin-bottom: 0; }
+    to   { opacity: 0; transform: translateX(60px) scale(0.9); max-height: 0;   margin-bottom: -10px; padding: 0; }
+}
+@keyframes toastProgress {
+    from { width: 100%; }
+    to   { width: 0%; }
+}
+
+/* Dark mode toasts */
+[data-theme="dark"] .toast {
+    background: #1e293b;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+[data-theme="dark"] .toast-title { color: #f1f5f9; }
+[data-theme="dark"] .toast-msg   { color: #94a3b8; }
+
+/* ── Live Clock Widget ───────────────────────────────────────────────────────── */
+.live-clock-widget {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    backdrop-filter: blur(8px);
+    margin-bottom: 16px;
+}
+.live-clock-dot {
+    width: 8px; height: 8px;
+    background: #4ade80;
+    border-radius: 50%;
+    animation: livePulse 1.5s ease-in-out infinite;
+    flex-shrink: 0;
+}
+@keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(74,222,128,0.5); }
+    50%       { opacity: 0.8; transform: scale(1.15); box-shadow: 0 0 0 5px rgba(74,222,128,0); }
+}
+
+/* ── Animated Counter ───────────────────────────────────────────────────────── */
+.stat-counter {
+    display: inline-block;
+    transition: transform 0.1s ease;
+}
+
+/* ── Vehicle Type Card Picker ───────────────────────────────────────────────── */
+.vehicle-type-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 6px 0 20px;
+}
+.vehicle-type-card {
+    border: 2px solid var(--border-color, #e2e8f0);
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(.34,1.56,.64,1);
+    background: var(--bg-surface, #fff);
+    user-select: none;
+}
+.vehicle-type-card:hover {
+    border-color: var(--primary-400, #60a5fa);
+    background: var(--primary-50, #eff6ff);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59,130,246,0.15);
+}
+.vehicle-type-card.selected {
+    border-color: var(--primary-500, #3b82f6);
+    background: var(--primary-50, #eff6ff);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+    transform: translateY(-2px);
+}
+.vehicle-type-card .vtc-icon { font-size: 32px; margin-bottom: 6px; display: block; }
+.vehicle-type-card .vtc-label { font-size: 12.5px; font-weight: 700; color: var(--text-primary, #0f172a); display: block; }
+.vehicle-type-card .vtc-sub   { font-size: 11px; color: var(--text-muted, #94a3b8); margin-top: 2px; display: block; }
+
+/* ── Confetti ───────────────────────────────────────────────────────────────── */
+.confetti-piece {
+    position: fixed;
+    width: 10px; height: 10px;
+    top: -20px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+    pointer-events: none;
+    z-index: 99998;
+}
+@keyframes confettiFall {
+    0%   { transform: translateY(0) rotate(0deg);    opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── Floating Particles (login background) ──────────────────────────────────── */
+.particles-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(59,130,246,0.1);
+    animation: floatParticle linear infinite;
+}
+@keyframes floatParticle {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-20px) rotate(360deg); opacity: 0; }
+}
+
+/* ── Slot Card Pulse (occupied) ─────────────────────────────────────────────── */
+.slot.occupied .slot-icon {
+    animation: slotPulse 2s ease-in-out infinite;
+}
+@keyframes slotPulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.12); }
+}
+
+/* ── Shimmer Loading Skeleton ───────────────────────────────────────────────── */
+.skeleton {
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+}
+[data-theme="dark"] .skeleton {
+    background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+    background-size: 200% 100%;
+}
+@keyframes shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ── Smooth Page Entrance ───────────────────────────────────────────────────── */
+main {
+    animation: pageEnter 0.4s ease forwards;
+}
+@keyframes pageEnter {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Hover-lift cards ───────────────────────────────────────────────────────── */
+.card {
+    transition: box-shadow 0.25s ease, transform 0.25s ease !important;
+}
+.card:hover {
+    box-shadow: 0 12px 36px rgba(59,130,246,0.12) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* ── Stats bar hover glow ───────────────────────────────────────────────────── */
+.stat-card:hover .stat-icon-box.blue   { background: #dbeafe; }
+.stat-card:hover .stat-icon-box.green  { background: #dcfce7; }
+.stat-card:hover .stat-icon-box.orange { background: #fed7aa; }
+
+/* ── Gradient CTA button ripple ─────────────────────────────────────────────── */
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background 0.2s;
+}
+.btn:active::after {
+    background: rgba(255,255,255,0.15);
+}
+
+/* ── Live Badge ──────────────────────────────────────────────────────────────── */
+.live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+.live-badge .live-dot {
+    width: 7px; height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    animation: livePulse 1.5s ease-in-out infinite;
+}
+
+/* ── OTP Input box digits ─────────────────────────────────────────────────── */
+.otp-boxes {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 12px 0;
+}
+.otp-box {
+    width: 46px; height: 54px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    border: 2px solid var(--border-color, #e2e8f0);
+    border-radius: 12px;
+    background: var(--bg-surface, #fff);
+    color: var(--text-primary, #0f172a);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    caret-color: transparent;
+}
+.otp-box:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.18);
+}
+.otp-box.filled { border-color: #22c55e; background: #f0fdf4; }
+
+/* ── Entry page live stats strip ─────────────────────────────────────────── */
+.entry-live-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(135deg,#eff6ff,#dbeafe);
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.entry-live-strip-item {
+    text-align: center;
+}
+.entry-live-strip-item strong {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    color: #1d4ed8;
+}
+.entry-live-strip-item span {
+    font-size: 11px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}

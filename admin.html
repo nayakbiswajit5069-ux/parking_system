@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | CTC Parking</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script>if(localStorage.getItem('parkingTheme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+    <style>
+        body { margin: 0; }
+
+        /* Login screen - Modern White & Sky Theme */
+        .admin-login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 10% 20%, #f0f9ff 0%, #e0f2fe 45%, #bae6fd 90%);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative sky background glowing orbs */
+        .admin-login-screen::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.35) 0%, rgba(255, 255, 255, 0) 70%);
+            top: -120px;
+            right: -100px;
+            pointer-events: none;
+            filter: blur(40px);
+        }
+        .admin-login-screen::after {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.25) 0%, rgba(255, 255, 255, 0) 70%);
+            bottom: -100px;
+            left: -80px;
+            pointer-events: none;
+            filter: blur(40px);
+        }
+
+        .admin-login-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(186, 230, 253, 0.85);
+            border-radius: 24px;
+            padding: 44px 38px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 45px -10px rgba(14, 165, 233, 0.22), 0 8px 20px -6px rgba(15, 23, 42, 0.05);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .admin-login-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 24px 50px -10px rgba(14, 165, 233, 0.28), 0 10px 24px -6px rgba(15, 23, 42, 0.06);
+        }
+
+        .admin-login-icon-box {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 16px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            border: 1px solid #7dd3fc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 22px -6px rgba(14, 165, 233, 0.35);
+        }
+        .admin-login-icon {
+            font-size: 34px;
+            display: inline-block;
+            filter: drop-shadow(0 2px 4px rgba(14, 165, 233, 0.3));
+        }
+
+        .admin-sky-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            background: #f0f9ff;
+            color: #0284c7;
+            border: 1px solid #bae6fd;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 10px;
+        }
+
+        .admin-login-card h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0369a1;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+        .admin-login-card p {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 26px;
+            line-height: 1.5;
+        }
+
+        .admin-input-group {
+            text-align: left;
+            margin-bottom: 16px;
+        }
+        .admin-input-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #0369a1;
+            margin-bottom: 6px;
+        }
+        .admin-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .admin-input-icon {
+            position: absolute;
+            left: 14px;
+            font-size: 15px;
+            color: #0ea5e9;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .admin-input {
+            width: 100%;
+            padding: 12px 16px 12px 40px;
+            border: 1.5px solid #bae6fd;
+            border-radius: 14px;
+            font-size: 14px;
+            background: #f8fafc;
+            color: #0f172a;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+        .admin-input::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+        .admin-input:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: #0284c7;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.16);
+        }
+
+        .admin-login-btn {
+            width: 100%;
+            padding: 13px 18px;
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px -4px rgba(2, 132, 199, 0.45);
+            transition: all 0.2s ease;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .admin-login-btn:hover {
+            background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+            box-shadow: 0 10px 24px -4px rgba(2, 132, 199, 0.55);
+            transform: translateY(-1px);
+        }
+        .admin-login-btn:active {
+            transform: translateY(0);
+        }
+        .admin-login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .admin-login-msg {
+            margin-top: 16px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            display: none;
+            text-align: left;
+            animation: fadeIn 0.25s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .admin-login-msg.error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            display: block;
+        }
+
+        .admin-back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #0284c7;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: #f0f9ff;
+            border: 1px solid #e0f2fe;
+            transition: all 0.2s ease;
+            margin-top: 22px;
+        }
+        .admin-back-link:hover {
+            background: #e0f2fe;
+            color: #0369a1;
+            border-color: #bae6fd;
+        }
+
+        /* Dark Mode Theme Adjustment for Login Page */
+        [data-theme="dark"] .admin-login-screen {
+            background: radial-gradient(circle at 10% 20%, #082f49 0%, #0f172a 60%, #020617 100%);
+        }
+        [data-theme="dark"] .admin-login-screen::before {
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.2) 0%, rgba(2, 6, 23, 0) 70%);
+        }
+        [data-theme="dark"] .admin-login-screen::after {
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(2, 6, 23, 0) 70%);
+        }
+        [data-theme="dark"] .admin-login-card {
+            background: rgba(15, 23, 42, 0.88);
+            border-color: rgba(56, 189, 248, 0.25);
+            box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.5), 0 0 25px rgba(14, 165, 233, 0.15);
+        }
+        [data-theme="dark"] .admin-login-card h2 {
+            color: #38bdf8;
+        }
+        [data-theme="dark"] .admin-login-card p {
+            color: #94a3b8;
+        }
+        [data-theme="dark"] .admin-sky-badge {
+            background: rgba(14, 165, 233, 0.15);
+            color: #38bdf8;
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+        [data-theme="dark"] .admin-login-icon-box {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.2) 0%, rgba(3, 105, 161, 0.3) 100%);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+        [data-theme="dark"] .admin-input-label {
+            color: #7dd3fc;
+        }
+        [data-theme="dark"] .admin-input {
+            background: #1e293b;
+            border-color: #334155;
+            color: #f8fafc;
+        }
+        [data-theme="dark"] .admin-input:focus {
+            background: #0f172a;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+        }
+        [data-theme="dark"] .admin-back-link {
+            background: rgba(14, 165, 233, 0.12);
+            color: #38bdf8;
+            border-color: rgba(56, 189, 248, 0.25);
+        }
+        [data-theme="dark"] .admin-back-link:hover {
+            background: rgba(14, 165, 233, 0.2);
+            color: #7dd3fc;
+        }
+
+        /* Dashboard layout */
+        .admin-dashboard { display: none; }
+        .admin-topbar {
+            background: var(--primary-700);
+            color: #fff;
+            padding: 0 28px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .admin-topbar-brand {
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .admin-topbar-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .admin-topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .admin-topbar-right span { font-size: 13px; opacity: 0.85; }
+        .admin-logout-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .admin-logout-btn:hover { background: rgba(255,255,255,0.25); }
+
+        /* Stats row */
+        .admin-main { padding: 28px; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 20px 18px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .stat-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .stat-icon-box.blue   { background: var(--primary-50); }
+        .stat-icon-box.green  { background: #f0fdf4; }
+        .stat-icon-box.orange { background: #fff7ed; }
+        .stat-icon-box.purple { background: #faf5ff; }
+        .stat-icon-box.teal   { background: #f0fdfa; }
+        .stat-body { min-width: 0; }
+        .stat-value {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.1;
+            margin-bottom: 3px;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Tabs */
+        .admin-tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 6px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 22px;
+            width: fit-content;
+            box-shadow: var(--shadow-sm);
+        }
+        .atab-btn {
+            padding: 9px 20px;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        .atab-btn.active {
+            background: var(--primary-600);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+        }
+        .atab-btn:hover:not(.active) {
+            background: var(--primary-50);
+            color: var(--primary-700);
+        }
+
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+
+        /* Section cards */
+        .admin-section {
+            background: var(--card-bg);
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+        .admin-section-header {
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .admin-section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Dynamic Management Controls */
+        .management-deck {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 16px;
+            padding: 20px 22px;
+            background: var(--primary-50);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .manage-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 18px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .manage-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .manage-card-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .manage-form-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .manage-input {
+            flex: 1;
+            padding: 9px 12px;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .manage-input:focus {
+            outline: none;
+            border-color: var(--primary-500);
+        }
+        .btn-action {
+            padding: 9px 16px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+        .btn-action-primary {
+            background: var(--primary-600);
+            color: #fff;
+        }
+        .btn-action-primary:hover { background: var(--primary-700); }
+        .btn-action-success {
+            background: #10b981;
+            color: #fff;
+        }
+        .btn-action-success:hover { background: #059669; }
+
+        /* Parking slot map */
+        .admin-slot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+            gap: 14px;
+            padding: 22px;
+        }
+        .admin-slot {
+            border-radius: 12px;
+            padding: 14px 12px;
+            border: 2px solid;
+            transition: all 0.15s;
+            position: relative;
+            background: var(--card-bg);
+        }
+        .admin-slot:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+        .admin-slot.avail {
+            background: #f0fdf4;
+            border-color: #86efac;
+            color: #15803d;
+        }
+        .admin-slot.occ {
+            background: #fef2f2;
+            border-color: #fca5a5;
+            color: #dc2626;
+        }
+        .admin-slot-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .admin-slot-label { font-size: 17px; font-weight: 800; display: block; }
+        .admin-slot-status {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-top: 2px;
+        }
+        .admin-slot-plate { font-size: 11px; font-weight: 800; display: block; color: #dc2626; }
+        .btn-slot-del {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            font-size: 13px;
+            line-height: 1;
+            transition: all 0.15s;
+        }
+        .btn-slot-del:hover {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.12);
+        }
+
+        /* Filter chips for vehicles */
+        .vehicle-filters { display: flex; gap: 8px; }
+        .vfilter-btn {
+            padding: 6px 16px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 20px;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .vfilter-btn.active {
+            background: var(--primary-600);
+            border-color: var(--primary-600);
+            color: #fff;
+        }
+
+        /* Tables */
+        .admin-table-wrap { overflow-x: auto; }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .admin-table th {
+            padding: 11px 16px;
+            text-align: left;
+            background: var(--primary-50);
+            color: var(--primary-700);
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            border-bottom: 2px solid var(--primary-100);
+        }
+        .admin-table td {
+            padding: 12px 16px;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+        .admin-table tr:last-child td { border-bottom: none; }
+        .admin-table tr:hover td { background: var(--primary-50); }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .badge-parked {
+            background: #ecfdf5;
+            color: #059669;
+            border: 1px solid #a7f3d0;
+        }
+        .badge-exited {
+            background: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+        }
+
+        .action-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+        .btn-force-exit {
+            padding: 5px 10px;
+            background: #fff7ed;
+            color: #c2410c;
+            border: 1px solid #fed7aa;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-force-exit:hover { background: #ffedd5; }
+        .btn-del {
+            padding: 5px 12px;
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-del:hover { background: #fee2e2; }
+
+        .admin-search-input {
+            padding: 8px 14px;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 13px;
+            width: 240px;
+        }
+        .admin-search-input:focus { outline: none; border-color: var(--primary-400); }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-muted);
+        }
+        .empty-state .empty-icon { font-size: 40px; margin-bottom: 12px; }
+
+        .refresh-indicator {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .refresh-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #34d399;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .admin-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 9999;
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all 0.3s;
+            max-width: 360px;
+        }
+        .admin-toast.show { transform: translateY(0); opacity: 1; }
+        .admin-toast.success { border-left: 4px solid #10b981; color: #065f46; }
+        .admin-toast.error   { border-left: 4px solid #ef4444; color: #7f1d1d; }
+
+        .back-to-site {
+            font-size: 13px;
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.15s;
+        }
+        .back-to-site:hover { color: #fff; }
+
+        /* Dark mode overrides */
+        [data-theme="dark"] .management-deck { background: rgba(30, 41, 59, 0.5); }
+        [data-theme="dark"] .stat-icon-box.blue   { background: rgba(59,130,246,0.15); }
+        [data-theme="dark"] .stat-icon-box.green  { background: rgba(16,185,129,0.15); }
+        [data-theme="dark"] .stat-icon-box.orange { background: rgba(249,115,22,0.15); }
+        [data-theme="dark"] .stat-icon-box.purple { background: rgba(139,92,246,0.15); }
+        [data-theme="dark"] .stat-icon-box.teal   { background: rgba(20,184,166,0.15); }
+        [data-theme="dark"] .badge-parked { background: rgba(16,185,129,0.15); color: #34d399; border-color: rgba(52,211,153,0.3); }
+        [data-theme="dark"] .badge-exited { background: rgba(59,130,246,0.15); color: #60a5fa; border-color: rgba(96,165,250,0.3); }
+        [data-theme="dark"] .admin-table th { background: rgba(59,130,246,0.1); color: #93c5fd; border-bottom-color: rgba(59,130,246,0.2); }
+        [data-theme="dark"] .admin-slot.avail { background: rgba(16,185,129,0.1); border-color: #059669; color: #34d399; }
+        [data-theme="dark"] .admin-slot.occ   { background: rgba(239,68,68,0.1); border-color: #dc2626; color: #f87171; }
+        [data-theme="dark"] .btn-force-exit { background: rgba(234,88,12,0.15); color: #fb923c; border-color: rgba(251,146,60,0.3); }
+        [data-theme="dark"] .btn-del { background: rgba(239,68,68,0.15); color: #f87171; border-color: rgba(248,113,113,0.3); }
+        [data-theme="dark"] .admin-login-msg.error { background: rgba(239,68,68,0.1); color: #f87171; border-color: rgba(248,113,113,0.3); }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     ADMIN LOGIN SCREEN
+════════════════════════════════════════════════════════ -->
+<div class="admin-login-screen" id="adminLoginScreen">
+    <div class="admin-login-card">
+        <div class="admin-login-icon-box">
+            <span class="admin-login-icon">🅿️</span>
+        </div>
+        <div class="admin-sky-badge">
+            <span>🛡️ SECURE PORTAL</span>
+        </div>
+        <h2>Admin Console</h2>
+        <p>CTC Smart Parking Management System</p>
+
+        <form onsubmit="doAdminLogin(event)">
+            <div class="admin-input-group">
+                <label class="admin-input-label" for="adminUser">Administrator Username</label>
+                <div class="admin-input-wrapper">
+                    <span class="admin-input-icon">👤</span>
+                    <input class="admin-input" id="adminUser" type="text"
+                           placeholder="Enter username (e.g. Bishu)" autocomplete="username" required>
+                </div>
+            </div>
+
+            <div class="admin-input-group">
+                <label class="admin-input-label" for="adminPass">Security Password</label>
+                <div class="admin-input-wrapper">
+                    <span class="admin-input-icon">🔒</span>
+                    <input class="admin-input" id="adminPass" type="password"
+                           placeholder="Enter password (e.g. Bishu@2007)" autocomplete="current-password" required>
+                </div>
+            </div>
+
+            <button class="admin-login-btn" type="submit" id="loginBtn">
+                <span>🔑</span>
+                <span>Sign In to Dashboard</span>
+            </button>
+        </form>
+
+        <div class="admin-login-msg" id="adminLoginMsg"></div>
+
+        <div>
+            <a class="admin-back-link" href="index.html">
+                <span>←</span>
+                <span>Return to Main Website</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     ADMIN DASHBOARD
+════════════════════════════════════════════════════════ -->
+<div class="admin-dashboard" id="adminDashboard">
+
+    <!-- Top Bar -->
+    <div class="admin-topbar">
+        <div class="admin-topbar-brand">
+            🅿️ CTC Parking
+            <span class="admin-topbar-badge">ADMIN</span>
+        </div>
+        <div class="admin-topbar-right">
+            <div class="refresh-indicator">
+                <span class="refresh-dot"></span>
+                <span id="lastRefresh">Live</span>
+            </div>
+            <a class="back-to-site" href="index.html">🏠 Main Site</a>
+            <button class="admin-logout-btn" onclick="adminLogout()">🚪 Logout</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="admin-main">
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon-box orange">⚡</div>
+                <div class="stat-body">
+                    <div class="stat-value" id="sRate">₹30</div>
+                    <div class="stat-label">Hourly Rate</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-box teal">🅿️</div>
+                <div class="stat-body">
+                    <div class="stat-value" id="sTotalBays">12</div>
+                    <div class="stat-label">Total Bays</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-box green">🚗</div>
+                <div class="stat-body">
+                    <div class="stat-value" id="sParked">—</div>
+                    <div class="stat-label">Parked Now</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-box blue">👥</div>
+                <div class="stat-body">
+                    <div class="stat-value" id="sUsers">—</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-box orange">💰</div>
+                <div class="stat-body">
+                    <div class="stat-value" id="sRevenue">—</div>
+                    <div class="stat-label">Total Revenue</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-box purple">📋</div>
+                <div class="stat-body">
+                    <div class="stat-value" id="sTotal">—</div>
+                    <div class="stat-label">Total Bookings</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Buttons -->
+        <div class="admin-tabs">
+            <button class="atab-btn active" onclick="showTab('slots', this)">🅿️ Parking Bays &amp; Rates</button>
+            <button class="atab-btn" onclick="showTab('users', this)">👥 Users</button>
+            <button class="atab-btn" onclick="showTab('vehicles', this)">🚗 Vehicles</button>
+        </div>
+
+        <!-- ── TAB: Parking Bays & Rate ── -->
+        <div class="tab-pane active" id="tabSlots">
+            <div class="admin-section">
+                <div class="admin-section-header">
+                    <div class="admin-section-title">
+                        <span>🅿️ Dynamic Parking Bays &amp; Price Rate Manager</span>
+                    </div>
+                    <button class="btn btn-sm btn-secondary" onclick="loadAll()">🔄 Refresh</button>
+                </div>
+
+                <!-- Dynamic Management Deck -->
+                <div class="management-deck">
+                    <!-- Rate Manager Card -->
+                    <div class="manage-card">
+                        <div class="manage-card-header">
+                            <span class="manage-card-title">💰 Hourly Parking Rate</span>
+                            <span id="adminCurrentRate" style="font-size:12px; font-weight:700; color:var(--primary-600); background:var(--primary-50); padding:2px 8px; border-radius:4px;">
+                                ₹30.00 / hr
+                            </span>
+                        </div>
+                        <div class="manage-form-row">
+                            <input class="manage-input" id="newRateInput" type="number" step="1" min="1" max="10000"
+                                   placeholder="New Rate (₹)" style="max-width:140px;">
+                            <button class="btn-action btn-action-primary" type="button" onclick="updateParkingRate()">
+                                💾 Update Rate
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Add Slot Card -->
+                    <div class="manage-card">
+                        <div class="manage-card-header">
+                            <span class="manage-card-title">➕ Add New Parking Bay</span>
+                            <span style="font-size:12px; color:var(--text-muted);" id="bayCountBadge">
+                                Current: 12 Bays
+                            </span>
+                        </div>
+                        <div class="manage-form-row">
+                            <input class="manage-input" id="newSlotInput" type="text" maxlength="8"
+                                   placeholder="Bay ID (e.g. P13)" style="text-transform:uppercase; max-width:160px;">
+                            <button class="btn-action btn-action-success" type="button" onclick="addNewSlot()">
+                                ➕ Add Bay
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Slot Grid -->
+                <div class="admin-slot-grid" id="adminSlotGrid">
+                    <div class="empty-state"><div>Loading slots...</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── TAB: Users ── -->
+        <div class="tab-pane" id="tabUsers">
+            <div class="admin-section">
+                <div class="admin-section-header">
+                    <div class="admin-section-title">👥 Registered Users</div>
+                    <input class="admin-search-input" id="userSearch"
+                           placeholder="🔍 Search name or email..."
+                           oninput="renderUsersTable()">
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Parked Vehicles</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr><td colspan="6" style="text-align:center;padding:30px;color:var(--text-muted);">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── TAB: Vehicles ── -->
+        <div class="tab-pane" id="tabVehicles">
+            <div class="admin-section">
+                <div class="admin-section-header">
+                    <div class="admin-section-title">🚗 All Vehicle Records</div>
+                    <div class="vehicle-filters">
+                        <button class="vfilter-btn active" onclick="setVFilter('all', this)">All</button>
+                        <button class="vfilter-btn" onclick="setVFilter('Parked', this)">🟢 Parked</button>
+                        <button class="vfilter-btn" onclick="setVFilter('Exited', this)">🔵 Exited</button>
+                    </div>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Plate No.</th>
+                                <th>Type</th>
+                                <th>Owner</th>
+                                <th>Email</th>
+                                <th>Slot</th>
+                                <th>Entry Time</th>
+                                <th>Exit Time</th>
+                                <th>Hours</th>
+                                <th>Fee</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vehiclesTableBody">
+                            <tr><td colspan="12" style="text-align:center;padding:30px;color:var(--text-muted);">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /admin-main -->
+</div><!-- /admin-dashboard -->
+
+<!-- Toast notification -->
+<div class="admin-toast" id="adminToast"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     ADMIN JAVASCRIPT
+════════════════════════════════════════════════════════ -->
+<script>
+    const API = 'http://localhost:3000/api';
+    let adminToken    = sessionStorage.getItem('adminToken') || '';
+    let allUsers      = [];
+    let allVehicles   = [];
+    let allSlots      = [];
+    let currentRate   = 30;
+    let vehicleFilter = 'all';
+
+    window.addEventListener('DOMContentLoaded', () => {
+        if (adminToken) {
+            loadAll().then(() => showDashboard()).catch(() => {
+                adminToken = '';
+                sessionStorage.removeItem('adminToken');
+            });
+        }
+    });
+
+    async function doAdminLogin(e) {
+        e.preventDefault();
+        const user = document.getElementById('adminUser').value.trim();
+        const pass = document.getElementById('adminPass').value;
+        const btn  = document.getElementById('loginBtn');
+        const msg  = document.getElementById('adminLoginMsg');
+
+        btn.textContent = 'Logging in...';
+        btn.disabled = true;
+        msg.className = 'admin-login-msg';
+        msg.style.display = 'none';
+
+        try {
+            const res  = await fetch(`${API}/admin/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: user, password: pass })
+            });
+            const data = await res.json();
+
+            if (!res.ok) {
+                msg.textContent = data.error || 'Login failed.';
+                msg.className = 'admin-login-msg error';
+                btn.textContent = '🔑 Login to Admin Panel';
+                btn.disabled = false;
+                return;
+            }
+
+            adminToken = data.token;
+            sessionStorage.setItem('adminToken', adminToken);
+            await loadAll();
+            showDashboard();
+
+        } catch {
+            msg.textContent = '⚠️ Cannot connect to server. Make sure server.exe is running.';
+            msg.className = 'admin-login-msg error';
+            btn.textContent = '🔑 Login to Admin Panel';
+            btn.disabled = false;
+        }
+    }
+
+    function showDashboard() {
+        document.getElementById('adminLoginScreen').style.display = 'none';
+        document.getElementById('adminDashboard').style.display = 'block';
+    }
+
+    function adminLogout() {
+        adminToken = '';
+        sessionStorage.removeItem('adminToken');
+        document.getElementById('adminDashboard').style.display = 'none';
+        document.getElementById('adminLoginScreen').style.display = 'flex';
+        document.getElementById('adminPass').value = '';
+        document.getElementById('loginBtn').textContent = '🔑 Login to Admin Panel';
+        document.getElementById('loginBtn').disabled = false;
+    }
+
+    function adminFetch(url, options = {}) {
+        return fetch(url, {
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                'x-admin-token': adminToken,
+                ...(options.headers || {})
+            }
+        });
+    }
+
+    async function loadAll() {
+        await Promise.all([loadStats(), loadSettings(), loadUsers(), loadVehicles()]);
+        document.getElementById('lastRefresh').textContent =
+            'Refreshed ' + new Date().toLocaleTimeString('en-IN', { timeStyle: 'short' });
+    }
+
+    async function loadStats() {
+        try {
+            const res  = await adminFetch(`${API}/admin/stats`);
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error);
+            document.getElementById('sUsers').textContent     = data.totalUsers;
+            document.getElementById('sParked').textContent    = data.parkedNow;
+            document.getElementById('sTotalBays').textContent = data.totalSlots;
+            document.getElementById('sRevenue').textContent   = '₹' + Number(data.totalRevenue).toFixed(0);
+            document.getElementById('sTotal').textContent     = data.totalVehicles;
+            document.getElementById('sRate').textContent      = '₹' + Number(data.ratePerHour).toFixed(0);
+        } catch {}
+    }
+
+    async function loadSettings() {
+        try {
+            const res  = await adminFetch(`${API}/admin/settings`);
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error);
+
+            currentRate = Number(data.ratePerHour) || 30;
+            allSlots    = data.slots || [];
+
+            const curRateSpan = document.getElementById('adminCurrentRate');
+            if (curRateSpan) curRateSpan.textContent = `₹${currentRate.toFixed(0)}.00 / hr`;
+
+            const rateInput = document.getElementById('newRateInput');
+            if (rateInput && !rateInput.matches(':focus')) rateInput.value = currentRate;
+
+            const bayCount = document.getElementById('bayCountBadge');
+            if (bayCount) bayCount.textContent = `Current: ${allSlots.length} Bays`;
+
+            suggestNextSlot();
+            renderSlotMap();
+        } catch {}
+    }
+
+    async function updateParkingRate() {
+        const input = document.getElementById('newRateInput');
+        const val   = parseFloat(input.value);
+        if (isNaN(val) || val <= 0) {
+            return showToast('Please enter a valid positive hourly rate (e.g. 35).', 'error');
+        }
+
+        try {
+            const res = await adminFetch(`${API}/admin/settings`, {
+                method: 'POST',
+                body: JSON.stringify({ ratePerHour: val })
+            });
+            const data = await res.json();
+            if (!res.ok) return showToast(data.error || 'Failed to update rate.', 'error');
+
+            showToast(`✅ Hourly rate updated to ₹${val.toFixed(0)}/hr!`, 'success');
+            await loadAll();
+        } catch {
+            showToast('Could not connect to server.', 'error');
+        }
+    }
+
+    async function addNewSlot() {
+        const input = document.getElementById('newSlotInput');
+        let slotName = input.value.trim().toUpperCase();
+
+        try {
+            const res = await adminFetch(`${API}/admin/slots/add`, {
+                method: 'POST',
+                body: JSON.stringify({ slotName })
+            });
+            const data = await res.json();
+            if (!res.ok) return showToast(data.error || 'Failed to add slot.', 'error');
+
+            showToast(`✅ Bay ${data.slot} created successfully!`, 'success');
+            input.value = '';
+            await loadAll();
+        } catch {
+            showToast('Could not connect to server.', 'error');
+        }
+    }
+
+    async function removeSlot(slotName) {
+        if (!confirm(`Are you sure you want to delete parking bay "${slotName}"?\nThis bay will be permanently removed.`)) {
+            return;
+        }
+
+        try {
+            const res = await adminFetch(`${API}/admin/slots/delete/${encodeURIComponent(slotName)}`, {
+                method: 'POST'
+            });
+            const data = await res.json();
+            if (!res.ok) return showToast(data.error || 'Failed to delete slot.', 'error');
+
+            showToast(`🗑️ Bay ${slotName} deleted successfully!`, 'success');
+            await loadAll();
+        } catch {
+            showToast('Could not connect to server.', 'error');
+        }
+    }
+
+    function suggestNextSlot() {
+        const input = document.getElementById('newSlotInput');
+        if (!input || input.value) return;
+
+        let maxP = 0;
+        allSlots.forEach(s => {
+            if (s.startsWith('P')) {
+                const n = parseInt(s.substring(1), 10);
+                if (!isNaN(n) && n > maxP) maxP = n;
+            }
+        });
+        input.placeholder = `e.g. P${String(maxP + 1).padStart(2, '0')}`;
+    }
+
+    function renderSlotMap() {
+        const grid = document.getElementById('adminSlotGrid');
+        if (!grid) return;
+
+        const parkedMap = {};
+        allVehicles.filter(v => v.status === 'Parked').forEach(v => { parkedMap[v.slot] = v; });
+
+        if (!allSlots || allSlots.length === 0) {
+            grid.innerHTML = '<div class="empty-state"><div>No parking bays configured yet. Add one above!</div></div>';
+            return;
+        }
+
+        grid.innerHTML = '';
+        allSlots.forEach(slot => {
+            const vehicle = parkedMap[slot];
+            const isOcc   = Boolean(vehicle);
+
+            const div = document.createElement('div');
+            div.className = 'admin-slot ' + (isOcc ? 'occ' : 'avail');
+            div.innerHTML = `
+                <div class="admin-slot-top">
+                    <span style="font-size:22px;">${isOcc ? '🚗' : '🅿️'}</span>
+                    ${!isOcc ? `
+                        <button type="button" class="btn-slot-del" title="Delete bay ${esc(slot)}" onclick="removeSlot('${esc(slot)}')">
+                            🗑️
+                        </button>
+                    ` : `<span title="Bay currently in use" style="font-size:12px;">🔒</span>`}
+                </div>
+                <span class="admin-slot-label">${esc(slot)}</span>
+                <span class="admin-slot-status">${isOcc ? 'Occupied' : 'Available'}</span>
+
+                ${isOcc ? `
+                    <div style="margin-top:8px; padding-top:6px; border-top:1px dashed rgba(239,68,68,0.3);">
+                        <span class="admin-slot-plate">${esc(vehicle.number)}</span>
+                        <span style="font-size:11px; color:var(--text-muted); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${esc(vehicle.owner)}">
+                            ${esc(vehicle.owner)}
+                        </span>
+                        <button type="button" class="btn-force-exit" style="margin-top:6px; width:100%;" onclick="forceExit('${esc(vehicle.id)}', '${esc(vehicle.number)}')">
+                            ⚡ Force Exit
+                        </button>
+                    </div>
+                ` : `
+                    <span style="display:block; font-size:11px; margin-top:8px; color:#15803d; opacity:0.85;">
+                        Ready for check-in
+                    </span>
+                `}
+            `;
+            grid.appendChild(div);
+        });
+    }
+
+    async function loadUsers() {
+        try {
+            const res  = await adminFetch(`${API}/admin/users`);
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error);
+            allUsers = data.users || [];
+            renderUsersTable();
+        } catch {}
+    }
+
+    async function loadVehicles() {
+        try {
+            const res  = await adminFetch(`${API}/admin/vehicles`);
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error);
+            allVehicles = data.vehicles || [];
+            renderVehiclesTable();
+            renderSlotMap();
+        } catch {}
+    }
+
+    function renderUsersTable() {
+        const tbody  = document.getElementById('usersTableBody');
+        const search = (document.getElementById('userSearch')?.value || '').toLowerCase();
+
+        const filtered = allUsers.filter(u =>
+            u.name.toLowerCase().includes(search) ||
+            u.email.toLowerCase().includes(search) ||
+            u.phone.includes(search)
+        );
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">👥</div><div>No users found.</div></div></td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = filtered.map((u, i) => {
+            const parkedCount = allVehicles.filter(v => v.email === u.email && v.status === 'Parked').length;
+            return `<tr>
+                <td><strong>${i + 1}</strong></td>
+                <td><strong>${esc(u.name)}</strong></td>
+                <td style="color:var(--primary-600);">${esc(u.email)}</td>
+                <td>${esc(u.phone)}</td>
+                <td>
+                    ${parkedCount > 0
+                        ? `<span class="badge badge-parked">🚗 ${parkedCount} parked</span>`
+                        : `<span style="color:var(--text-muted);font-size:12px;">None</span>`}
+                </td>
+                <td>
+                    <div class="action-btns">
+                        <button class="btn-del" onclick="deleteUser('${esc(u.email)}', '${esc(u.name)}')">
+                            🗑️ Delete
+                        </button>
+                    </div>
+                </td>
+            </tr>`;
+        }).join('');
+    }
+
+    async function deleteUser(email, name) {
+        if (!confirm(`Delete user "${name}" (${email})?\n\nThis cannot be undone.`)) return;
+        try {
+            const res  = await adminFetch(`${API}/admin/users/delete/${encodeURIComponent(email)}`, { method: 'POST' });
+            const data = await res.json();
+            if (!res.ok) return showToast(data.error, 'error');
+            showToast(`User "${name}" deleted.`, 'success');
+            await loadAll();
+        } catch {
+            showToast('Server error. Please try again.', 'error');
+        }
+    }
+
+    function setVFilter(filter, btn) {
+        vehicleFilter = filter;
+        document.querySelectorAll('.vfilter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderVehiclesTable();
+    }
+
+    function renderVehiclesTable() {
+        const tbody = document.getElementById('vehiclesTableBody');
+        const list  = vehicleFilter === 'all'
+            ? allVehicles
+            : allVehicles.filter(v => v.status === vehicleFilter);
+
+        const sorted = [...list].sort((a, b) => {
+            if (a.status === 'Parked' && b.status !== 'Parked') return -1;
+            if (a.status !== 'Parked' && b.status === 'Parked') return  1;
+            return new Date(b.entryTime) - new Date(a.entryTime);
+        });
+
+        if (sorted.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="12"><div class="empty-state"><div class="empty-icon">🚗</div><div>No vehicle records found.</div></div></td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = sorted.map(v => {
+            const isParked = v.status === 'Parked';
+            return `<tr>
+                <td><code style="font-size:11px;color:var(--text-muted);">#${esc(v.id)}</code></td>
+                <td><strong style="color:var(--primary-700);">${esc(v.number)}</strong></td>
+                <td>${esc(v.type)}</td>
+                <td>${esc(v.owner)}</td>
+                <td style="font-size:12px;color:var(--text-muted);">${esc(v.email)}</td>
+                <td><strong>${esc(v.slot)}</strong></td>
+                <td style="font-size:12px;">${fmtDate(v.entryTime)}</td>
+                <td style="font-size:12px;">${v.exitTime ? fmtDate(v.exitTime) : '<span style="color:var(--text-muted);">—</span>'}</td>
+                <td>${v.billableHours ? v.billableHours + ' hr' : '<span style="color:var(--text-muted);">—</span>'}</td>
+                <td><strong style="color:var(--primary-600);">${v.fee ? '₹' + Number(v.fee).toFixed(0) : '—'}</strong></td>
+                <td>
+                    <span class="badge ${isParked ? 'badge-parked' : 'badge-exited'}">
+                        ${isParked ? '● Parked' : '● Exited'}
+                    </span>
+                </td>
+                <td>
+                    <div class="action-btns">
+                        ${isParked ? `<button class="btn-force-exit" onclick="forceExit('${esc(v.id)}', '${esc(v.number)}')">⚡ Force Exit</button>` : ''}
+                        <button class="btn-del" onclick="deleteVehicle('${esc(v.id)}', '${esc(v.number)}')">🗑️ Delete</button>
+                    </div>
+                </td>
+            </tr>`;
+        }).join('');
+    }
+
+    async function forceExit(id, plate) {
+        if (!confirm(`Force exit vehicle ${plate}?\nThe parking fee will be calculated and the slot will be freed.`)) return;
+        try {
+            const res  = await adminFetch(`${API}/admin/vehicles/force-exit/${id}`, { method: 'POST' });
+            const data = await res.json();
+            if (!res.ok) return showToast(data.error, 'error');
+            showToast(`Vehicle ${plate} force-exited. Fee: ₹${Number(data.vehicle.fee).toFixed(0)}`, 'success');
+            await loadAll();
+        } catch {
+            showToast('Server error. Please try again.', 'error');
+        }
+    }
+
+    async function deleteVehicle(id, plate) {
+        if (!confirm(`Delete record for vehicle ${plate}?\n\nThis cannot be undone.`)) return;
+        try {
+            const res  = await adminFetch(`${API}/admin/vehicles/delete/${id}`, { method: 'POST' });
+            const data = await res.json();
+            if (!res.ok) return showToast(data.error, 'error');
+            showToast(`Vehicle record ${plate} deleted.`, 'success');
+            await loadAll();
+        } catch {
+            showToast('Server error. Please try again.', 'error');
+        }
+    }
+
+    function showTab(name, btn) {
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.atab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('tab' + name.charAt(0).toUpperCase() + name.slice(1)).classList.add('active');
+        if (btn) btn.classList.add('active');
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = 'success') {
+        const t = document.getElementById('adminToast');
+        t.textContent = (type === 'success' ? '✅ ' : '❌ ') + msg;
+        t.className = `admin-toast ${type} show`;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { t.classList.remove('show'); }, 3500);
+    }
+
+    function esc(val) {
+        return String(val ?? '').replace(/[&<>"']/g, c =>
+            ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]);
+    }
+    function fmtDate(iso) {
+        if (!iso) return '—';
+        return new Date(iso).toLocaleString('en-IN', { dateStyle:'medium', timeStyle:'short' });
+    }
+
+    setInterval(() => {
+        if (adminToken && document.getElementById('adminDashboard').style.display !== 'none') {
+            loadAll();
+        }
+    }, 20000);
+</script>
+
+</body>
+</html>

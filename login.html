@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Login | ParkEase Smart Parking</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/enhance.css">
+    <script>if(localStorage.getItem('parkingTheme')==='dark')document.documentElement.setAttribute('data-theme','dark');</script>
+    <script src="../js/script.js" defer></script>
+    <script src="../js/enhance.js" defer></script>
+</head>
+<body>
+<div id="loginParticles" class="particles-bg"></div>
+
+<header>
+    <div class="header-inner">
+        <a class="logo" href="index.html">
+            <span class="logo-badge">🅿️</span>
+            CTC<span>Parking</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="parking.html">Parking Slots</a>
+            <a href="entry.html">Vehicle Entry</a>
+            <a href="exit.html">Vehicle Exit</a>
+        </nav>
+        <div class="nav-actions" id="navAuthSection">
+            <a href="login.html" class="btn btn-sm btn-secondary active">Login</a>
+            <a href="register.html" class="btn btn-sm">Register</a>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <div class="auth-wrapper">
+        <!-- Left Side: Visual Hero / Showcase -->
+        <div class="auth-sidebar">
+            <div class="auth-sidebar-top">
+                <div class="brand-badge">
+                    <span>🛡️ Secure Driver Access</span>
+                </div>
+                <h2>Seamless parking starts here.</h2>
+                <p class="sidebar-desc">
+                    Log in to reserve bays, view assigned parking slots, track entry timestamps, and print your digital checkout receipts.
+                </p>
+
+                <ul class="auth-features-list">
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span>Instant automatic slot reservation</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span>Transparent ₹30/hour billing computation</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span>Paperless thermal receipt generation</span>
+                    </li>
+                    <li>
+                        <span class="check-icon">✓</span>
+                        <span>24/7 Gate security & vehicle logs</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="auth-sidebar-stat">
+                <span>🚗</span>
+                <div>
+                    <strong>12 Automated Bays Ready</strong>
+                    <small>High precision parking allocation</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Clean Modern Form -->
+        <div class="auth-form-panel">
+            <div class="auth-header">
+                <h1>Welcome Back</h1>
+                <p>Sign in with your registered email to continue.</p>
+            </div>
+
+            <div id="message" class="message"></div>
+
+            <form onsubmit="loginUser(event)">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">✉️</span>
+                        <input type="email" id="email" class="input-with-icon" required
+                               placeholder="you@example.com" autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="password" class="input-with-icon" required
+                               placeholder="Enter your password" autocomplete="current-password">
+                        <button type="button" class="password-toggle-btn"
+                                onclick="togglePassword('password', this)" title="Show/hide password">👁️</button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember my device</span>
+                    </label>
+                    <a href="#" onclick="openForgotModal(event)" style="font-size: 13px; font-weight: 600; color: var(--primary-600);">Forgot password?</a>
+                </div>
+
+                <button class="btn btn-lg" type="submit" style="width: 100%;">
+                    Sign In to ParkEase →
+                </button>
+
+                <div class="demo-hint">
+                    <span>💡</span>
+                    <span><strong>Demo Tip:</strong> Don't have credentials yet? Click Register below to create a quick test account in 10 seconds!</span>
+                </div>
+
+                <p class="form-footer">
+                    Don't have an account?
+                    <a href="register.html">Create a free account</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</main>
+
+<!-- Comprehensive Footer -->
+<footer>
+    <div class="footer-main">
+        <div class="footer-col footer-brand">
+            <a class="footer-logo" href="index.html">
+                <span style="font-size: 24px;">🅿️</span>
+                CTC<span>Parking</span>
+            </a>
+            <p class="footer-desc">
+                Next-generation automated smart parking management system providing seamless slot allocations, instant digital check-ins, and automated fee processing.
+            </p>
+            <div class="footer-status-pill">
+                <span style="width: 8px; height: 8px; border-radius: 50%; background: #34d399;"></span>
+                All Systems Operational
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Navigation</h4>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="parking.html">Parking Slots</a></li>
+                <li><a href="entry.html">Vehicle Entry</a></li>
+                <li><a href="exit.html">Vehicle Exit</a></li>
+                <li><a href="receipt.html">Parking Receipt</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Parking Services</h4>
+            <ul class="footer-links">
+                <li><a href="parking.html">Live Bay Map</a></li>
+                <li><a href="entry.html">Automatic Slot Allocator</a></li>
+                <li><a href="exit.html">Fee Calculator</a></li>
+                <li><a href="receipt.html">Print Digital Ticket</a></li>
+                <li><a href="register.html">Driver Account Portal</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Support & Gate Info</h4>
+            <div class="footer-contact-item">
+                <span>📍</span>
+                <div>
+                    <strong>Main Parking Complex</strong><br>
+                    Gate 1, Campus Parking Tower
+                </div>
+            </div>
+            <div class="footer-contact-item">
+                <span>📞</span>
+                <div>
+                    <strong>24/7 Helpline:</strong><br>
+                    +91 8456859967
+                </div>
+            </div>
+            <div class="footer-contact-item">
+                <span>✉️</span>
+                <div>
+                    <strong>Email:</strong><br>
+                    support@ctcparking.com
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-bottom-inner">
+            <p>© 2026 CTC Parking. All rights reserved. Smart Parking Management System.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Security</a>
+                <a href="#">Campus Project</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════
+     FORGOT PASSWORD MODAL (3-step: Phone → OTP → New Pass)
+     ═══════════════════════════════════════════════════════ -->
+<div id="forgotModal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,0.6); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:20px;">
+    <div style="background:var(--bg-surface,#fff); border-radius:20px; padding:36px 32px; width:100%; max-width:420px; box-shadow:0 24px 60px rgba(0,0,0,0.25); position:relative; animation:slideUp 0.3s ease;">
+
+        <!-- Close button -->
+        <button onclick="closeForgotModal()" style="position:absolute;top:16px;right:18px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--text-muted);" title="Close">✕</button>
+
+        <!-- STEP 1: Enter Phone -->
+        <div id="fpStep1">
+            <div style="text-align:center;margin-bottom:22px;">
+                <div style="font-size:46px;margin-bottom:10px;">📱</div>
+                <h2 style="font-size:20px;font-weight:800;color:var(--text-primary);margin-bottom:6px;">Forgot Password?</h2>
+                <p style="font-size:13.5px;color:var(--text-secondary);">Enter your registered mobile number. We'll send an OTP to verify your identity.</p>
+            </div>
+            <div id="fpMsg1" style="display:none;padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:14px;"></div>
+            <div class="form-group">
+                <label style="font-size:12.5px;font-weight:600;color:var(--text-secondary);">Mobile Number</label>
+                <div class="input-wrap">
+                    <span class="input-icon">📞</span>
+                    <input type="tel" id="fpPhone" class="input-with-icon" placeholder="e.g. 9876543210" maxlength="10" pattern="[0-9]{10}" style="letter-spacing:1px;">
+                </div>
+            </div>
+            <button onclick="sendOTP()" class="btn btn-lg" style="width:100%;margin-top:8px;" id="fpSendBtn">
+                Send OTP →
+            </button>
+        </div>
+
+        <!-- STEP 2: Enter OTP -->
+        <div id="fpStep2" style="display:none;">
+            <div style="text-align:center;margin-bottom:22px;">
+                <div style="font-size:46px;margin-bottom:10px;">🔐</div>
+                <h2 style="font-size:20px;font-weight:800;color:var(--text-primary);margin-bottom:6px;">Enter OTP</h2>
+                <p style="font-size:13.5px;color:var(--text-secondary);" id="fpOtpSubtitle">OTP sent to your registered number.</p>
+            </div>
+
+            <!-- OTP demo display box -->
+            <div id="fpOtpDemoBox" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1.5px solid #bfdbfe;border-radius:12px;padding:14px 18px;margin-bottom:18px;text-align:center;">
+                <span style="font-size:12px;color:#3b82f6;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">📲 Demo — Your OTP</span>
+                <div id="fpOtpDisplay" style="font-size:32px;font-weight:800;color:#1d4ed8;letter-spacing:8px;margin-top:4px;"></div>
+                <span style="font-size:11px;color:#64748b;">(In production this would be sent via SMS)</span>
+            </div>
+
+            <div id="fpMsg2" style="display:none;padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:14px;"></div>
+            <div class="form-group">
+                <label style="font-size:12.5px;font-weight:600;color:var(--text-secondary);">6-Digit OTP</label>
+                <!-- Visual OTP digit boxes (auto-filled by enhance.js) -->
+                <div id="fpOtpBoxes" class="otp-boxes"></div>
+                <!-- Hidden input holds the joined value -->
+                <input type="hidden" id="fpOtpInput">
+            </div>
+            <button onclick="verifyOTP()" class="btn btn-lg" style="width:100%;margin-top:8px;">
+                Verify OTP →
+            </button>
+            <p style="text-align:center;margin-top:12px;font-size:13px;color:var(--text-muted);">
+                Didn't receive? <a href="#" onclick="goBackToPhone(event)" style="color:var(--primary-600);font-weight:600;">Resend OTP</a>
+            </p>
+        </div>
+
+        <!-- STEP 3: New Password -->
+        <div id="fpStep3" style="display:none;">
+            <div style="text-align:center;margin-bottom:22px;">
+                <div style="font-size:46px;margin-bottom:10px;">🔒</div>
+                <h2 style="font-size:20px;font-weight:800;color:var(--text-primary);margin-bottom:6px;">Set New Password</h2>
+                <p style="font-size:13.5px;color:var(--text-secondary);">OTP verified! Choose a strong new password.</p>
+            </div>
+            <div id="fpMsg3" style="display:none;padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:14px;"></div>
+            <div class="form-group">
+                <label style="font-size:12.5px;font-weight:600;color:var(--text-secondary);">New Password</label>
+                <div class="input-wrap">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="fpNewPass" class="input-with-icon" placeholder="Minimum 6 characters" autocomplete="new-password">
+                    <button type="button" class="password-toggle-btn" onclick="togglePassword('fpNewPass', this)">👁️</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label style="font-size:12.5px;font-weight:600;color:var(--text-secondary);">Confirm Password</label>
+                <div class="input-wrap">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="fpConfirmPass" class="input-with-icon" placeholder="Re-enter password" autocomplete="new-password">
+                </div>
+            </div>
+            <button onclick="resetPassword()" class="btn btn-lg" style="width:100%;margin-top:8px;">
+                ✅ Reset Password
+            </button>
+        </div>
+
+        <!-- STEP 4: Success -->
+        <div id="fpStep4" style="display:none;text-align:center;padding:10px 0;">
+            <div style="font-size:60px;margin-bottom:16px;">🎉</div>
+            <h2 style="font-size:20px;font-weight:800;color:#16a34a;margin-bottom:8px;">Password Reset!</h2>
+            <p style="font-size:14px;color:var(--text-secondary);margin-bottom:24px;">Your password has been updated successfully. You can now log in with your new password.</p>
+            <button onclick="closeForgotModal()" class="btn btn-lg" style="width:100%;">Go to Login</button>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes slideUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+}
+#forgotModal.open { display:flex; }
+</style>
+
+<script>
+let fpVerifiedPhone = "";
+let fpVerifiedOtp   = "";
+
+function openForgotModal(e) {
+    if (e) e.preventDefault();
+    document.getElementById("forgotModal").classList.add("open");
+    document.getElementById("forgotModal").style.display = "flex";
+    fpGoToStep(1);
+}
+function closeForgotModal() {
+    document.getElementById("forgotModal").style.display = "none";
+    fpGoToStep(1);
+    // reset all inputs
+    ["fpPhone","fpOtpInput","fpNewPass","fpConfirmPass"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+    });
+}
+function fpGoToStep(n) {
+    [1,2,3,4].forEach(i => {
+        const el = document.getElementById("fpStep"+i);
+        if (el) el.style.display = (i === n) ? "block" : "none";
+    });
+}
+function fpShowMsg(step, text, isError) {
+    const el = document.getElementById("fpMsg"+step);
+    if (!el) return;
+    el.textContent = text;
+    el.style.display = "block";
+    el.style.background = isError ? "#fef2f2" : "#f0fdf4";
+    el.style.color      = isError ? "#b91c1c" : "#166534";
+    el.style.border     = isError ? "1px solid #fecaca" : "1px solid #bbf7d0";
+}
+
+async function sendOTP() {
+    const phone = document.getElementById("fpPhone").value.trim();
+    if (!/^\d{10}$/.test(phone)) {
+        fpShowMsg(1, "Please enter a valid 10-digit mobile number.", true);
+        return;
+    }
+    const btn = document.getElementById("fpSendBtn");
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+
+    try {
+        const res = await fetch("http://localhost:3000/api/forgot-password", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ phone })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+            fpShowMsg(1, data.error || "Failed to send OTP.", true);
+            btn.disabled = false;
+            btn.textContent = "Send OTP →";
+            return;
+        }
+        // Show step 2 with OTP displayed (demo)
+        fpVerifiedPhone = phone;
+        document.getElementById("fpOtpSubtitle").textContent =
+            "OTP sent to +91" + phone + (data.name ? " (" + data.name + ")" : "");
+        document.getElementById("fpOtpDisplay").textContent = data.otp || "------";
+        fpGoToStep(2);
+    } catch {
+        fpShowMsg(1, "Cannot connect to server. Make sure the backend is running.", true);
+    }
+    btn.disabled = false;
+    btn.textContent = "Send OTP →";
+}
+
+function goBackToPhone(e) {
+    if (e) e.preventDefault();
+    fpGoToStep(1);
+    document.getElementById("fpOtpInput").value = "";
+}
+
+function verifyOTP() {
+    const otp = document.getElementById("fpOtpInput").value.trim();
+    const displayed = document.getElementById("fpOtpDisplay").textContent.trim();
+    if (otp.length !== 6) {
+        fpShowMsg(2, "Please enter the 6-digit OTP.", true);
+        return;
+    }
+    if (otp !== displayed) {
+        fpShowMsg(2, "Incorrect OTP. Please check and try again.", true);
+        return;
+    }
+    fpVerifiedOtp = otp;
+    fpGoToStep(3);
+}
+
+async function resetPassword() {
+    const newPass     = document.getElementById("fpNewPass").value;
+    const confirmPass = document.getElementById("fpConfirmPass").value;
+
+    if (newPass.length < 6) {
+        fpShowMsg(3, "Password must be at least 6 characters.", true);
+        return;
+    }
+    if (newPass !== confirmPass) {
+        fpShowMsg(3, "Passwords do not match.", true);
+        return;
+    }
+
+    try {
+        const res = await fetch("http://localhost:3000/api/reset-password", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ phone: fpVerifiedPhone, otp: fpVerifiedOtp, newPassword: newPass })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+            fpShowMsg(3, data.error || "Reset failed. Please try again.", true);
+            return;
+        }
+        fpGoToStep(4);
+    } catch {
+        fpShowMsg(3, "Cannot connect to server.", true);
+    }
+}
+</script>
+
+</body>
+</html>
